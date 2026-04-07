@@ -1,0 +1,33 @@
+<div class="topic-header">
+    <div class="header-accent-line"></div>
+    <div class="header-glow"></div>
+    <nav class="breadcrumb" aria-label="breadcrumb">
+        <a class="breadcrumb-home" href="#">Angular Logic</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-section">
+            <span class="breadcrumb-dot"></span>
+            Crud
+        </span>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span class="breadcrumb-current">{{topicName}}</span>
+    </nav>
+    <div class="topic-body">
+        <div class="topic-icon-wrap" aria-hidden="true">🗂️</div>
+
+        <div class="topic-meta">
+            <h1 class="topic-title">
+               {{topicName}}
+                <span class="topic-badge badge-core">{{topicCategory}}</span>
+            </h1>
+            <p class="topic-desc">
+                 {{subTitle}}
+            </p>
+            <div class="topic-tags">
+                @for (item of topicList; track $index) {
+                      <span class="tag"><span class="tag-dot"></span>{{item}}</span> 
+                }
+              
+            </div>
+        </div>
+    </div>
+</div>

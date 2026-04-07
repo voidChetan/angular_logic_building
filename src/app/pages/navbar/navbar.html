@@ -1,0 +1,138 @@
+<nav class="navbar" [class.scrolled]="isScrolled()">
+  <div class="nav-container">
+
+    <!-- Logo -->
+    <a class="nav-logo" routerLink="/">
+      <div class="logo-icon">
+        <svg viewBox="0 0 40 40" fill="none">
+          <polygon points="20,2 38,11 38,29 20,38 2,29 2,11" fill="none" stroke="url(#logoGrad)" stroke-width="2.5"/>
+          <polygon points="20,9 31,15 31,27 20,33 9,27 9,15" fill="url(#logoGradFill)" opacity="0.15"/>
+          <text x="20" y="25" text-anchor="middle" fill="url(#logoGrad)" font-size="13" font-weight="700" font-family="monospace">ng</text>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6ee7f7"/>
+              <stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+            <linearGradient id="logoGradFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6ee7f7"/>
+              <stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-main">Angular</span>
+        <span class="logo-sub">Logic</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="nav-links">
+      @for (item of navItems; track item.label) {
+        <li class="nav-item" [class.active]="isMenuActive(item.label)">
+          <button
+            class="nav-trigger"
+            (click)="toggleMenu(item.label)"
+            [style.--item-color]="item.color"
+            [attr.aria-expanded]="isMenuActive(item.label)"
+          >
+            <span class="trigger-icon">{{ item.icon }}</span>
+            <span class="trigger-label">{{ item.label }}</span>
+            <span class="trigger-arrow">
+              <svg viewBox="0 0 12 8" width="10" height="7">
+                <path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="trigger-glow"></span>
+          </button>
+
+          <!-- Mega Menu Dropdown -->
+          @if (item.children && isMenuActive(item.label)) {
+            <div class="mega-menu" [style.--menu-color]="item.color">
+              <div class="menu-header">
+                <span class="menu-header-icon">{{ item.icon }}</span>
+                <span class="menu-header-title">{{ item.label }}</span>
+                <div class="menu-header-line"></div>
+              </div>
+              <ul class="menu-items">
+                @for (child of item.children; track child.label; let i = $index) {
+                  <li class="menu-item" [style.--delay]="(i * 40) + 'ms'">
+                    <a [routerLink]="child.route" (click)="activeMenu.set(null)" class="menu-link">
+                      <span class="menu-item-icon">{{ child.icon }}</span>
+                      <div class="menu-item-content">
+                        <div class="menu-item-top">
+                          <span class="menu-item-label">{{ child.label }}</span>
+                          @if (child.badge) {
+                            <span class="menu-badge">{{ child.badge }}</span>
+                          }
+                        </div>
+                        <span class="menu-item-desc">{{ child.description }}</span>
+                      </div>
+                      <span class="menu-item-arrow">→</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+
+    <!-- Right Actions -->
+    <div class="nav-actions">
+      <button class="search-btn" aria-label="Search">
+        <svg viewBox="0 0 20 20" fill="none" width="17" height="17">
+          <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <a href="https://github.com" target="_blank" class="github-btn" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+      </a>
+      <button class="version-chip">v17</button>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button class="hamburger" (click)="toggleMobile()" [class.open]="isMobileOpen()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (isMobileOpen()) {
+    <div class="mobile-menu">
+      <div class="mobile-inner">
+        @for (item of navItems; track item.label) {
+          <div class="mobile-section">
+            <button
+              class="mobile-trigger"
+              (click)="toggleMobileSubmenu(item.label)"
+              [style.--item-color]="item.color"
+              [class.open]="isMobileSubmenuActive(item.label)"
+            >
+              <span class="mobile-trigger-icon">{{ item.icon }}</span>
+              <span>{{ item.label }}</span>
+              <span class="mobile-arrow">›</span>
+            </button>
+            @if (isMobileSubmenuActive(item.label) && item.children) {
+              <div class="mobile-submenu">
+                @for (child of item.children; track child.label) {
+                  <a [routerLink]="child.route" (click)="toggleMobile()" class="mobile-link">
+                    <span>{{ child.icon }}</span>
+                    <span>{{ child.label }}</span>
+                    @if (child.badge) {
+                      <span class="menu-badge">{{ child.badge }}</span>
+                    }
+                  </a>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</nav>

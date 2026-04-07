@@ -1,0 +1,96 @@
+<app-topic-info [topicName]="'Modal Popup Crud'" 
+[subTitle]="'How to Achioeve Crud operation using modal pope'"
+[topicCategory]="'Forms'"
+[topicList]="['@If','ViewChild','Event Binding']"
+>
+
+</app-topic-info>
+<div class="row">
+    <div class="col-6">
+        User List
+    </div>
+    <div class="col-6 text-end" >
+        <button class="btn btn-primary" (click)="addNew()">Add New</button>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <table class="table table-table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr </th>
+                    <th>Name</th>
+                    <th>User Nae</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>111</td>
+                    <td>111</td>
+                    <td>111</td>
+                    <td>111</td>
+                </tr>
+                 <tr>
+                    <td>222</td>
+                    <td>222</td>
+                    <td>222</td>
+                    <td>222</td>
+                </tr>
+                 <tr>
+                    <td>333</td>
+                    <td>333</td>
+                    <td>333</td>
+                    <td>333</td>
+                </tr>
+                 <tr>
+                    <td>444</td>
+                    <td>444</td>
+                    <td>444</td>
+                    <td>444</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="modal" #myModal>
+  <div class="modal-dialog">
+    <div class="modal-content"> 
+      <div class="modal-header">
+        <h4 class="modal-title">Modal Heading</h4>
+        <button type="button" class="btn-close" (click)="closeModal()" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <div class="row">
+            <div class="col-6">
+                <label for="">Name</label>
+                <input type="text" class="form-control">
+            </div>
+             <div class="col-6">
+                <label for="">User Name</label>
+                <input type="text" class="form-control">
+            </div>
+             <div class="col-6">
+                <label for="">Email</label>
+                <input type="text" class="form-control">
+            </div>
+             <div class="col-6">
+                <label for="">Password</label>
+                <input type="text" class="form-control">
+            </div>
+        </div>
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" (click)="closeModal()" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
